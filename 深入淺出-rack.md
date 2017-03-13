@@ -1,7 +1,7 @@
 rack是一個協定(protocol)，是一個接口(interface)，來傳遞 HTTP request/response。透過rack能夠連結到我們的Ruby web app。
 
 
-![](../images/rack_1.png)
+![](https://github.com/NickWarm/Articles/blob/master/images/rack_1.png)
 
 # 一個簡單的rack app
 
@@ -292,13 +292,13 @@ rack_app = Middleware1.new(Middleware2.new(Middleware3.new(App)))
 
 文章開頭時，我們看到下面這張圖，幫助我們理解rack與user以及我們的Ruby web app的關係。
 
-![](../images/rack_1.png)
+![](https://github.com/NickWarm/Articles/blob/master/images/rack_1.png)
 
 我們可以看到user送出的request先通過rack server然後才送到Ruby web app。
 
 也就是說，user送出的request先經過rack app的處理後，才送進我們的ruby web app，透過下面這張圖，能直觀地了解rack app做了什麼事
 
-![](../images/middleware_stack.png)
+![](https://github.com/NickWarm/Articles/blob/master/images/middleware_stack.png)
 
 一層又一層的Middleware攔截了我們的request並對他做處理與修改，如此一來Ruby web app所收到的request，就只會有這app所需要的資訊，而不會有其他多餘的資訊。
 
