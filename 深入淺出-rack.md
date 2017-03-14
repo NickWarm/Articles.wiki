@@ -194,7 +194,9 @@ class SomeRackApp
 end
 ```
 
-這段code很簡單，當rack app調用`call`時，會把`env` hash得到的`REQUEST_METHOD`與`PATH_INFO`傳進我們自己定義的`handle_request` method裡面。接著用一個`if..else`做判斷，如果`REQUEST_METHOD`是GET，就調用自定義的`get` method來回傳一組array，如果`REQUEST_METHOD`不是GET，就用自定義的`method_not_allowed`，回傳另一組array
+這段code很簡單，當rack app調用`call`時，會把`env` hash得到的`REQUEST_METHOD`與`PATH_INFO`傳進我們自己定義的`handle_request` method裡面。
+
+接著用一個`if..else`做判斷，如果`REQUEST_METHOD`是GET，就調用自定義的`get` method來回傳一組array，如果`REQUEST_METHOD`不是GET，就用自定義的`method_not_allowed`，回傳另一組array
 
 如果我們把所有的邏輯都寫在`call`裡頭，時間久了後再去讀code就很難讀，**但我們把它語意化包成一個個method，就會非常直覺了**。
 
